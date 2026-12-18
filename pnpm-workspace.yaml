@@ -1,4 +1,6 @@
 allowBuilds:
   esbuild: false
+  # Wrangler's runtime ships its binary as an optional dependency.
+  workerd: false
   # Install telemetry from Spectral's dependencies.
   '@scarf/scarf': false

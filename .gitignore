@@ -4,3 +4,5 @@ node_modules/
 openapi.json
 base/
 .neon
+.wrangler/
+.dev.vars*
