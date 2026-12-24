@@ -8,6 +8,8 @@ import { earlier, wideAviList, wideList } from './fixtures.js';
 const PUBLISHED = 'public, max-age=3600, s-maxage=86400';
 const CREDIT =
   'Norwegian names: Norsk navnekomité for fugl (NNKF), BirdLife Norge, version 1.0.0';
+const EARLIER_CREDIT =
+  'Norwegian names: Norsk navnekomité for fugl (NNKF), BirdLife Norge, list IOC 14.1';
 const CITATION =
   'AviList Core Team. 2025. AviList: The Global Avian Checklist, v2025.';
 
@@ -95,6 +97,19 @@ describe('a whole name list as a file', () => {
     expect(rows[1]).toMatch(
       /,Anas carolinensis,amerikakrikkand,.*,CC0-1\.0,.*IOC 14\.1",,$/
     );
+    for (const row of rows) expect(row).toContain(`"${EARLIER_CREDIT}"`);
+  });
+
+  it('credits a list from before AviList by its label in JSON', async () => {
+    const response = await app.request(
+      '/v1/name-lists/ioc-14.1/download?format=json'
+    );
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      list: { kind: 'earlier', label: 'IOC 14.1' },
+      credit: EARLIER_CREDIT,
+    });
   });
 
   it('redirects current with its format', async () => {
