@@ -25,7 +25,7 @@ const NameListFile = z
     }),
     credit: z.string().openapi({
       description: 'How to credit the Norwegian names where they are shown.',
-      example: namesCredit('1.0.0'),
+      example: namesCredit('1.0.0', 'versioned'),
     }),
     data: z.array(ListSpecies).openapi({
       description: 'Every species in the list, in the list’s sequence.',
@@ -54,7 +54,7 @@ const CSV_COLUMNS = [
 ] as const;
 
 const CSV_EXAMPLE = `${CSV_COLUMNS.join(',')}
-1.0.0,176,avibase-B86C504C,Cygnus buccinator,trompetsvane,Trumpeter Swan,Anseriformes,Anatidae,Tidligere trompetersvane.,BirdLife Norge,CC0-1.0,"${namesCredit('1.0.0')}",CC BY 4.0,"AviList Core Team. 2025. AviList: The Global Avian Checklist, v2025."
+1.0.0,176,avibase-B86C504C,Cygnus buccinator,trompetsvane,Trumpeter Swan,Anseriformes,Anatidae,Tidligere trompetersvane.,BirdLife Norge,CC0-1.0,"${namesCredit('1.0.0', 'versioned')}",CC BY 4.0,"AviList Core Team. 2025. AviList: The Global Avian Checklist, v2025."
 `;
 
 const getListDownload = createRoute({
@@ -130,7 +130,7 @@ export function addNameListDownload(app: OpenAPIHono, db: Db) {
       after: 0,
       limit: list.speciesCount,
     });
-    const credit = namesCredit(list.label);
+    const credit = namesCredit(list.label, list.kind);
     const headers = {
       'Cache-Control': PUBLISHED_LIST,
       'Content-Disposition': `attachment; filename="nnkf-${list.id}-navneliste.${format}"`,
